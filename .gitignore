@@ -1,0 +1,25 @@
+# Node / build output
+node_modules/
+dist/
+
+# Local env files (secrets)
+.env
+.env.*
+env.local
+
+# Local config (can contain chat IDs / private hosts)
+config.yaml
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+

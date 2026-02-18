@@ -1,0 +1,43 @@
+#
+# PingBot config (copy to config.yaml)
+#
+
+bot:
+  # Chat IDs where the bot is allowed to respond to /ping and /status.
+  # If empty or omitted, bot responds in any chat where it is present.
+  allowedChatIds: []
+
+alerts:
+  # Chat ID where downtime alerts are sent (typically a group chat id, often negative).
+  # Example: -1001234567890
+  chatId: null
+  # Send "recovered" messages when a server becomes available again.
+  alertOnRecovery: false
+
+monitor:
+  # How often to check all servers
+  intervalSeconds: 60
+  # Timeout for checks, used if server-specific timeout isn't set
+  defaultTimeoutMs: 3000
+  # When true, reload config.yaml on every cycle and every /ping call (easy edits without restart)
+  reloadConfigEachRun: true
+
+servers:
+  - id: "google-dns"
+    name: "Google DNS"
+    method: "icmp"
+    host: "8.8.8.8"
+
+  - id: "my-api"
+    name: "My API"
+    method: "http"
+    url: "https://example.com/health"
+    expectedStatus: [200]
+
+  - id: "my-ssh"
+    name: "My SSH"
+    method: "tcp"
+    host: "example.com"
+    port: 22
+
+
